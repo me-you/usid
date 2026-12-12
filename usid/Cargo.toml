@@ -1,0 +1,45 @@
+[package]
+name = "usid"
+version = "0.1.0"
+authors = ["me-you <m.ueda@yous-f.com>"]
+edition = "2021"
+rust-version = "1.70"
+description = "USID (Unique Sorted ID): short, time-sortable, URL-safe unique IDs in base62 (20/24/26 chars). Library and CLI."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["id", "ulid", "uuid", "base62", "sortable"]
+categories = ["algorithms", "encoding", "command-line-utilities"]
+repository = "https://github.com/me-you/usid"
+homepage = "https://github.com/me-you/usid"
+documentation = "https://docs.rs/usid"
+include = [
+    "src/**/*.rs",
+    "Cargo.toml",
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md",
+    "SPEC.md",
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+]
+
+[lib]
+name = "usid"
+path = "src/lib.rs"
+
+[[bin]]
+name = "usid"
+path = "src/main.rs"
+
+[dependencies]
+rand = "0.9"
+
+# Only used when building for WebAssembly in browsers / Node.js; not built for native targets
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+getrandom = { version = "0.3", features = ["wasm_js"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

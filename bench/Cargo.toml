@@ -1,0 +1,25 @@
+# Comparison benchmark for the README. Not part of the published crate.
+#
+#   cd bench
+#   cargo run --release --locked                         # uuid with default features
+#   cargo run --release --locked --features uuid-fast-rng  # uuid with fast-rng
+[package]
+name = "usid-bench"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+usid = { path = "../usid" }
+uuid = { version = "=1.29.0", features = ["v4", "v7"] }
+ulid = "=3.0.0"
+nanoid = "=0.5.0"
+svix-ksuid = "=0.11.0"
+
+[features]
+# Cargo features are unified per build, so uuid with and without fast-rng needs two runs
+uuid-fast-rng = ["uuid/fast-rng"]
+
+[profile.release]
+lto = true
+codegen-units = 1

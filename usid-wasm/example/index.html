@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>usid-wasm demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin-bottom: 1rem; }
+  label { margin-right: 1rem; }
+  button { padding: .4rem 1rem; margin-right: .5rem; }
+  pre { background: #f5f5f5; padding: .8rem; border-radius: 6px; overflow-x: auto; min-height: 1.5em; }
+  .err { color: #b00020; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>usid-wasm demo</h1>
+<p><small>Run <code>python3 -m http.server</code> in the parent folder and open
+<code>http://localhost:8000/example/</code> (WASM cannot be loaded from file://).</small></p>
+
+<fieldset>
+  <legend>Generate</legend>
+  <p>
+    Length:
+    <label><input type="radio" name="len" value="20"> 20 (short)</label>
+    <label><input type="radio" name="len" value="24" checked> 24 (default)</label>
+    <label><input type="radio" name="len" value="26"> 26 (long)</label>
+  </p>
+  <p>
+    <label><input type="checkbox" id="number"> Digits only</label>
+    <label><input type="checkbox" id="dot"> Dots</label>
+    Count <input type="number" id="count" value="5" min="1" max="100000" style="width:6em">
+  </p>
+  <button id="gen">Generate</button>
+  <button id="bench">Benchmark</button>
+  <pre id="out"></pre>
+</fieldset>
+
+<fieldset>
+  <legend>Convert / validate</legend>
+  <p><input id="id" style="width:100%" placeholder="Paste an ID"></p>
+  <button id="conv">Convert to the format above</button>
+  <button id="check">Validate</button>
+  <pre id="out2"></pre>
+</fieldset>
+
+<script type="module">
+  import init, { generateMany, Generator, convert, isValid, lengthOf } from "../pkg/web/usid_wasm.js";
+
+  await init();
+
+  const $ = (id) => document.getElementById(id);
+  const options = () => ({
+    length: Number(document.querySelector('input[name="len"]:checked').value),
+    number: $("number").checked,
+    dot: $("dot").checked,
+  });
+  const show = (el, text, isError = false) => {
+    el.textContent = text;
+    el.className = isError ? "err" : "";
+  };
+
+  $("gen").onclick = () => {
+    try {
+      const ids = generateMany(Number($("count").value), options());
+      show($("out"), ids.map((id) => `${id}  (${id.length} chars)`).join("\n"));
+      $("id").value = ids[0];
+    } catch (e) {
+      show($("out"), e.message, true);
+    }
+  };
+
+  $("bench").onclick = () => {
+    const gen = new Generator(options());
+    const n = 200_000;
+    gen.many(10_000); // warm-up
+    const t = performance.now();
+    gen.many(n);
+    const ms = performance.now() - t;
+    show($("out"), `${n.toLocaleString()} IDs in ${ms.toFixed(1)} ms (${(ms * 1e6 / n).toFixed(0)} ns per ID, ${Math.round(n / ms * 1000).toLocaleString()} IDs/s)`);
+    gen.free();
+  };
+
+  $("conv").onclick = () => {
+    try {
+      const { number, dot } = options();
+      show($("out2"), convert($("id").value.trim(), { number, dot }));
+    } catch (e) {
+      show($("out2"), e.message, true);
+    }
+  };
+
+  $("check").onclick = () => {
+    const id = $("id").value.trim();
+    show($("out2"), isValid(id) ? `Valid USID (length ${lengthOf(id)})` : "Not a USID", !isValid(id));
+  };
+</script>
+</body>
+</html>
