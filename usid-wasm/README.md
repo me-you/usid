@@ -155,18 +155,6 @@ nanosecond ordering. Use `generateMany` or a `Generator` for bulk generation.
 - A USID reveals its creation time. Never rely on an ID being secret for access control.
 - Format specification: [SPEC.md](https://github.com/me-you/usid/blob/main/usid/SPEC.md).
 
-## Building from source
-
-```sh
-rustup target add wasm32-unknown-unknown
-cargo install wasm-pack
-./build.sh                         # pkg/ = the npm package (web, node, bundler builds)
-node test/node-test.mjs
-node test/frozen-clock-test.cjs
-```
-
-Try the demo with `python3 -m http.server` and open `http://localhost:8000/example/`.
-
 ## License
 
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.

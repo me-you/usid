@@ -217,26 +217,6 @@ PostgreSQL は既定でも同じ値とはみなしませんが、`en_US` や `ja
 - SQLite：既定（BINARY）では 2 つとも主キーに保存でき生成順に並び、`COLLATE NOCASE` では 2 件目が重複エラーになりました。
 - MySQL・SQL Server は公式ドキュメントに基づく記載です（手元では未検証）。
 
-## ビルド
-
-```sh
-rustup target add wasm32-unknown-unknown
-cargo install wasm-pack       # 推奨（wasm-opt でファイルが小さくなる）
-./build.sh
-node test/node-test.mjs       # 動作確認（15項目＋速度）
-node test/frozen-clock-test.cjs   # 時計が止まる環境の再現テスト
-```
-
-wasm-pack の代わりに `wasm-bindgen-cli` でもビルドできます（`Cargo.lock` の wasm-bindgen と同じ版が必要。build.sh が確認します）。
-
-## デモ
-
-```sh
-python3 -m http.server        # このフォルダで実行
-```
-
-`http://localhost:8000/example/` を開くと、生成・変換・判定・速度計測を試せます（file:// では動きません）。
-
 ## 他の ID との比較
 
 | | **USID-24** | UUID v4 | UUID v7 | ULID | KSUID | NanoID |
