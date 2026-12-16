@@ -61,8 +61,8 @@ The three lengths are called **USID-20**, **USID-24** and **USID-26**. 鈥淯SID鈥
 Digits per part (seconds / nanoseconds / random): base62 `6 / 6 / 8路12路14`,
 decimal `11 / 9 / 15路22路26`. The base62 alphabet is `0-9A-Z a-z` in ASCII order.
 
-All 12 formats of the same ID can be converted into each other. The length cannot be changed,
-because it is the amount of randomness.
+For each length, the four representations (base62 or decimal, with or without dots) can be
+converted into each other. The length cannot be changed, because it is the amount of randomness.
 
 | Name | Use it when |
 |------|-------------|
@@ -195,6 +195,8 @@ otherwise different IDs may collide and `ORDER BY` will not follow creation orde
 | PostgreSQL | `id CHAR(24) COLLATE "C" NOT NULL` |
 | SQL Server | `id CHAR(24) COLLATE Latin1_General_100_BIN2 NOT NULL` |
 | SQLite | `id TEXT NOT NULL` (keep the default `BINARY`, never `NOCASE`) |
+
+Ready-to-use migrations for Prisma, Drizzle, TypeORM, SeaORM and Diesel: [DATABASE.md](https://github.com/me-you/usid/blob/main/usid/DATABASE.md).
 
 If you cannot choose the collation, use the digit format (`-n` / `Encoding::Decimal`).
 Do not sort with locale-aware comparisons such as JavaScript's `localeCompare`.

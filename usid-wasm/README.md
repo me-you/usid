@@ -149,7 +149,8 @@ nanosecond ordering. Use `generateMany` or a `Generator` for bulk generation.
 - Within one WASM instance IDs never repeat. Across tabs, workers and devices the random part
   prevents collisions; their real generation order is not guaranteed, since clocks differ. Browsers coarsen the clock (5 µs – 1 ms), so prefer 24 or 26 characters.
 - base62 IDs are **case-sensitive**. Sort them with plain `sort()` or `<`, not `localeCompare`,
-  and store them in a database with a binary collation (see the [main README](https://github.com/me-you/usid/tree/main/usid#storing-usids-in-a-database)).
+  and store them in a database with a binary collation (see the [main README](https://github.com/me-you/usid/tree/main/usid#storing-usids-in-a-database);
+  migrations for Prisma, Drizzle, TypeORM, SeaORM and Diesel are in [DATABASE.md](https://github.com/me-you/usid/blob/main/usid/DATABASE.md)).
 - **Time range** — USIDs can represent times up to the year 3799. If the issued time would pass that
   limit, generation throws an `Error`; it never wraps around or reuses a time.
 - A USID reveals its creation time. Never rely on an ID being secret for access control.

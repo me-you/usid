@@ -20,6 +20,7 @@ Start with [`usid/README.md`](usid/README.md).
 ## Documentation
 
 - [Format specification (SPEC.md)](usid/SPEC.md)
+- [Storing USIDs in PostgreSQL and MySQL, with ORM migrations (DATABASE.md)](usid/DATABASE.md)
 - Rust API: [docs.rs/usid](https://docs.rs/usid)
 - JavaScript API: [usid-wasm/README.md](usid-wasm/README.md)
 - [Changelog](usid/CHANGELOG.md)

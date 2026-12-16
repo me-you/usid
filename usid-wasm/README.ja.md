@@ -189,6 +189,7 @@ PostgreSQL は既定でも同じ値とはみなしませんが、`en_US` や `ja
 - MySQL の `CHAR(24) BINARY` という書き方は MySQL 8.0.17 で非推奨になったので、`COLLATE` で照合順序を明示してください。
 - `BINARY(24)` / `VARBINARY` 型で保存しても大文字・小文字は区別されます（バイト列として比較されるため）。
 - 上の照合順序はどれも文字コード順に比較・並べ替えをするので、`ORDER BY id` が生成順と一致します。
+- Prisma・Drizzle・TypeORM・SeaORM・Diesel のマイグレーション例は [DATABASE.md](https://github.com/me-you/usid/blob/main/usid/DATABASE.md)（英語）にあります。
 
 ### 文字数（CHAR(n) の n）
 

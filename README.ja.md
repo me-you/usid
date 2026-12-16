@@ -26,6 +26,7 @@ cd ../usid-wasm && ./build.sh && node test/node-test.mjs && node test/frozen-clo
 ## ドキュメント
 
 - 形式の仕様書：`usid/SPEC.md`
+- データベースへの保存と ORM のマイグレーション例：`usid/DATABASE.md`（英語）
 - Rust の API：[docs.rs/usid](https://docs.rs/usid)
 - JavaScript の API：`usid-wasm/README.md`
 
